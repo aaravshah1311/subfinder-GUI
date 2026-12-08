@@ -1,90 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
+<h1 align="center">subfinder-GUI</h1>
 
-<h1 align="center">subfinder-GUI</h1><br>
+<h3 align="center">A simple web-based GUI for subdomain enumeration</h3>
+
 <p align="center">
-    <img src="https://img.shields.io/badge/Version-1.0-green?style=for-the-badge">
-    <img src="https://img.shields.io/badge/Written%20In-JS-blue?style=flat-square"><br>
-    <img src="https://img.shields.io/badge/Author-AaravShah-purple?style=flat-square">
-</p></body></html>
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/JavaScript-Frontend-f7df1e?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Status-Active-0ea5e9?style=flat-square" alt="Status" />
+</p>
 
-# 📜 Description
+## 📜 Overview
 
-📝 Subfinder-GUI is a graphical user interface (GUI) version of the popular subfinder tool, designed to find subdomains of a given URL. Built using Node.js, it offers a simple yet efficient way to discover subdomains with ease, making it accessible for beginners and professionals alike.
+**subfinder-GUI** is a graphical front end for subdomain discovery. Instead of running a
+command-line tool, you enter a target domain in the browser and the Node.js server returns the
+subdomains it finds.
+
+The server combines two sources:
+
+- a DNS `A` record lookup for the supplied domain, and
+- the public [HackerTarget hostsearch](https://api.hackertarget.com/hostsearch/) API.
+
+It is lightweight, has no database, and is intended for learners and security practitioners who
+want a quick, visual way to enumerate subdomains.
 
 ## ✨ Features
 
-✅ GUI-Based Interface - No need for command-line usage; interact through an easy-to-use interface.
+- ✅ **Browser-based interface** — no CLI flags or arguments to remember.
+- ✅ **Two enumeration sources** — DNS records plus a third-party hostsearch API.
+- ✅ **Simple Node.js server** — Express serves the GUI and exposes a single `/enumerate` endpoint.
+- ✅ **On-demand results** — submit a domain and view the returned list in the page.
+- ✅ **Minimal setup** — a ready-to-run project is bundled in `subfinder-GUI.zip`.
 
-✅ Efficient Subdomain Enumeration - Quickly discovers subdomains using multiple reliable sources.
+## 🛠️ Tech Stack
 
-✅ Built with Node.js - Ensures lightweight, fast, and smooth performance.
+- **Backend:** Node.js, Express, Axios
+- **DNS lookups:** Node.js built-in `dns` module
+- **Frontend:** HTML, CSS, vanilla JavaScript
+- **Data source:** HackerTarget hostsearch API
 
-✅ Real-Time Results - Displays discovered subdomains in a structured format instantly.
+## 🚀 Getting Started
 
-✅ Minimal Setup - No complex configurations required; just run and start finding subdomains.
+### Prerequisites
 
-## 🔧 Installation & Usage
+- [Node.js](https://nodejs.org/) (LTS recommended) with `npm`
+- An internet connection (the third-party lookup is online)
 
-📌 Clone and Unzip the Repository
+### Installation
 
-```git clone https://github.com/Ap1311/subfinder-GUI.git```
+Clone the repository:
 
-📌 Navigate to the Directory
+```bash
+git clone https://github.com/aaravshah1311/subfinder-GUI.git
+cd subfinder-GUI
+```
 
-```cd subfinder-GUI```
+The runnable project, including its `public/` front end and `package.json`, is bundled in
+`subfinder-GUI.zip`. Extract it and install the dependencies:
 
-📌 Run the Application
+```bash
+# Linux / macOS
+unzip subfinder-GUI.zip
+cd subdomain-finder
+npm install
 
-```node app.js```
+# Windows (PowerShell)
+Expand-Archive .\subfinder-GUI.zip -DestinationPath .
+cd subdomain-finder
+npm install
+```
 
-📌 Open in Browser
+### Usage
 
-- Visit http://localhost:3000 to access the GUI.
+Start the server:
+
+```bash
+node app.js
+```
+
+Then open **http://localhost:8080** in your browser.
+
+1. Enter the target domain (for example `example.com`).
+2. Click **Find Subdomains**.
+3. Review the discovered subdomains in the results area.
+
+> The port is defined in `app.js` (`const port = 8080`). Change it there if 8080 is already in use.
 
 ## 🖥️ Supported Platforms
 
-OS          | Support Level
-------------|--------------
-🐧 Linux   | Excellent
-🖥️ Windows | Excellent
-🍏 MacOS   | Excellent
-📱 Android | UnSupported
-
-## 🚀 Usage
-
-1️⃣ Run node app.js to start the application.
-
-2️⃣ Open your browser and go to http://localhost:3000.
-
-3️⃣ Enter the target URL in the input field.
-
-4️⃣ Click on the Find Subdomains button.
-
-5️⃣ View the discovered subdomains in real time.
+| OS          | Support     |
+| ----------- | ----------- |
+| 🐧 Linux    | Excellent   |
+| 🖥️ Windows  | Excellent   |
+| 🍏 macOS    | Excellent   |
+| 📱 Android  | Not supported |
 
 ## ⚠️ Common Issues & Solutions
 
-Issue                     | Cause                              | Solution
---------------------------|------------------------------------|---------
-❌ "No subdomains found" | Target URL has no subdomains       | Try with a different domain
-🔄 "Server not running"  | Node.js is not installed           | Install Node.js and rerun node app.js
-🚫 "Port already in use" | Another service is using port 3000 | Change the port in app.js file and restart 
+| Issue                     | Cause                              | Solution                                          |
+| ------------------------- | ---------------------------------- | ------------------------------------------------- |
+| ❌ "No subdomains found"  | The domain has no discoverable records | Try a different, larger domain                 |
+| 🔄 "Server not running"   | Node.js is not installed           | Install Node.js and rerun `node app.js`           |
+| 🚫 "Port already in use"  | Another service is using port 8080 | Change the port in `app.js` and restart           |
+| 📭 API returns nothing    | Third-party API rate limit/outage  | Wait and retry; DNS results may still be returned |
 
 ## ❗ Disclaimer
 
-⚠️ This tool is for ethical hacking and security research purposes only. Unauthorized scanning of domains may violate legal and ethical guidelines. Use responsibly.
+⚠️ This tool is for ethical hacking and security research only. Only enumerate domains you own or
+have explicit permission to test. Unauthorized scanning may violate laws and terms of service. Use
+responsibly.
 
-## [~] Find Me on :
+## 🤝 Contributing
 
-- [![Github](https://img.shields.io/badge/Github-Aarav-white?style=for-the-badge&logo=github)](https://github.com/aaravshah1311/)
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
-- [![Portfolio](https://img.shields.io/badge/Portfolio-Aarav-red?style=for-the-badge)](https://aaravshah1311.is-great.net)
+## 📄 License
 
+Released under the [MIT License](LICENSE).
 
+## 👤 Author
 
+**Aarav Shah**
+
+- GitHub: [@aaravshah1311](https://github.com/aaravshah1311)
